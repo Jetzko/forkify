@@ -1,7 +1,7 @@
 import View from './View.js';
 
 import icons from 'url:../../img/icons.svg';
-import fracty from 'fracty';
+import Fraction from 'fraction.js';
 
 class RecipeView extends View {
   _parentElement = document.querySelector('.recipe');
@@ -29,6 +29,11 @@ class RecipeView extends View {
       handler();
     });
   }
+
+  _formatQty = q => {
+    if (q == null) return ''; // handle undefined/null
+    return new Fraction(q).toFraction(true); // mixed numbers like 2 1/3
+  };
 
   _generateMarkup() {
     return `
@@ -96,7 +101,9 @@ class RecipeView extends View {
         <div class="recipe__ingredients">
           <h2 class="heading--2">Recipe ingredients</h2>
           <ul class="recipe__ingredient-list">
-            ${this._data.ingredients.map(this._generateIngredient).join('')}
+            ${this._data.ingredients
+              .map(this._generateIngredient.bind(this))
+              .join('')}
 
           </ul>
         </div>
@@ -124,20 +131,24 @@ class RecipeView extends View {
         `;
   }
   _generateIngredient(ing) {
-    return `
+    try {
+      return `
                <li class="recipe__ingredient">
               <svg class="recipe__icon">
                 <use href="${icons}#icon-check"></use>
               </svg>
-              <div class="recipe__quantity">${
-                ing.quantity ? fracty(ing.quantity) : ''
-              }</div>
+              <div class="recipe__quantity">${this._formatQty(
+                ing.quantity
+              )}</div>
               <div class="recipe__description">
                 <span class="recipe__unit">${ing.unit}</span>
                 ${ing.description}
               </div>
             </li>
               `;
+    } catch (err) {
+      console.log(err);
+    }
   }
 }
 
