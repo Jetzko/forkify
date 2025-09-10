@@ -2,7 +2,7 @@
   "name": "forkify",
   "version": "1.0.0",
   "description": "recipes app",
-  "default": "index.html", 
+  "default": "index.html",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "parcel index.html",
@@ -17,8 +17,7 @@
   },
   "dependencies": {
     "core-js": "^3.43.0",
-    "fractional": "^1.0.0",
-    "fracty": "^1.0.9",
+    "fraction.js": "^5.3.4",
     "regenerator-runtime": "^0.14.1"
   }
 }
